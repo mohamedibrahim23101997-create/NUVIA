@@ -8,8 +8,7 @@ create table if not exists public.profiles (
   bio text not null default '' check (char_length(bio) <= 500),
   city text not null default '' check (char_length(city) <= 100),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint profiles_adult_only check (birth_date <= (current_date - interval '18 years')::date)
+  updated_at timestamptz not null default now()
 );
 
 alter table public.profiles enable row level security;
