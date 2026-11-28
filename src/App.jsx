@@ -71,7 +71,7 @@ export default function App() {
   const submitAuth = async (event) => {
     event.preventDefault()
     setMessage('')
-    if (!supabase) { setMessage('Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables in Vercel.'); return }
+    if (!supabase) { setMessage('Supabase is not configured. In Vercel Production, set VITE_SUPABASE_URL and either VITE_SUPABASE_ANON_KEY or VITE_SUPABASE_PUBLISHABLE_KEY, then redeploy.'); return }
     if (mode === 'signup') {
       if (!form.age || !form.terms) { setMessage(t.authError + ' ' + t.age); return }
       const ageDate = new Date(form.birth)
