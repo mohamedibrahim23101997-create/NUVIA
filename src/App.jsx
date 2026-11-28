@@ -135,7 +135,7 @@ export default function App() {
             <label className="check-label"><input type="checkbox" checked={form.age} onChange={e=>update('age',e.target.checked)}/>{t.age}</label>
             <label className="check-label"><input type="checkbox" checked={form.terms} onChange={e=>update('terms',e.target.checked)}/>{t.terms}</label></>}
           {message && <p className="form-message" role="alert">{message}</p>}
-          <button className="primary auth-submit" disabled={busy}>{busy && <LoaderCircle className="spin" size={17}/ >}{busy?t.loading:(mode==='signup'?t.signup:t.signin)}</button>
+          <button className="primary auth-submit" disabled={busy}>{busy && <LoaderCircle className="spin" size={17}/>}{busy?t.loading:(mode==='signup'?t.signup:t.signin)}</button>
         </form>
         <p className="auth-switch">{mode==='signup'?t.have:t.noAccount} <button onClick={()=>{setMode(mode==='signup'?'signin':'signup');setMessage('')}}>{mode==='signup'?t.switchSignin:t.switchSignup}</button></p>
       </section>
